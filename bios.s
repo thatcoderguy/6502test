@@ -36,17 +36,6 @@ CHRIN:
 
   JSR CHROUT ; echo
 
-  PHA
-
-  JSR RETURN_BUFFER_SIZE
-  CMP #$B0
-  BCS @mostly_full
-
-  LDA #$09
-  STA ACIA_CMD
-
-@mostly_full:
-  PLA
   PLX ; to not touch X register
   SEC
   RTS
@@ -113,14 +102,6 @@ IRQ_HANDLER: ; about 60 clock cycle(60ms)
   LDA ACIA_DATA
   JSR WRITE_BUFFER
 
-  JSR RETURN_BUFFER_SIZE
-  CMP #$F0
-  BCC @not_full
-
-  LDA #$01
-  STA ACIA_CMD
-
-@not_full:
   PLX
   PLA
   RTI
